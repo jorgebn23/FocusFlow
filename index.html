@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">FocusFlow</h1>
+        <nav class="tabs">
+            <button class="tab active" data-tab="tasks">
+                <span class="tab-icon">&#10003;</span>
+                <span class="tab-label">Tarefas</span>
+            </button>
+            <button class="tab" data-tab="habits">
+                <span class="tab-icon">&#9733;</span>
+                <span class="tab-label">Rotinas</span>
+            </button>
+            <button class="tab" data-tab="pomodoro">
+                <span class="tab-icon">&#9201;</span>
+                <span class="tab-label">Pomodoro</span>
+            </button>
+            <button class="tab" data-tab="dump">
+                <span class="tab-icon">&#9998;</span>
+                <span class="tab-label">Dump</span>
+            </button>
+            <button class="tab" data-tab="review">
+                <span class="tab-icon">&#128218;</span>
+                <span class="tab-label">Revisão</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TAREFAS -->
+        <section id="tasks" class="panel active">
+            <div class="input-row">
+                <input type="text" id="task-input" placeholder="O que precisa fazer?" autofocus>
+                <button id="task-add" class="btn-accent">+</button>
+            </div>
+            <h3 class="section-title">Para Hoje</h3>
+            <ul id="task-list" class="item-list"></ul>
+            <div class="done-header">
+                <h3 class="section-title">Concluídas</h3>
+                <button id="task-clear-done" class="btn-small">Limpar</button>
+            </div>
+            <ul id="task-done-list" class="item-list done-list"></ul>
+        </section>
+
+        <!-- ROTINAS / HÁBITOS -->
+        <section id="habits" class="panel">
+            <div class="input-row">
+                <input type="text" id="habit-input" placeholder="Novo hábito diário...">
+                <button id="habit-add" class="btn-accent">+</button>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="habit-progress"></div>
+            </div>
+            <p class="progress-text" id="habit-progress-text">0 de 0 hábitos hoje</p>
+            <ul id="habit-list" class="item-list"></ul>
+        </section>
+
+        <!-- POMODORO -->
+        <section id="pomodoro" class="panel">
+            <div class="pomo-display">
+                <span class="pomo-mode" id="pomo-mode-label">Foco</span>
+                <div class="pomo-timer" id="pomo-timer">25:00</div>
+                <div class="pomo-progress-ring">
+                    <svg viewBox="0 0 200 200">
+                        <circle class="ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="ring-fill" id="pomo-ring" cx="100" cy="100" r="90"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="pomo-controls">
+                <button id="pomo-start" class="btn-accent btn-large">Iniciar</button>
+                <button id="pomo-pause" class="btn-secondary btn-large" disabled>Pausar</button>
+                <button id="pomo-reset" class="btn-small btn-large">Resetar</button>
+            </div>
+            <p class="pomo-counter">🍅 <span id="pomo-count">0</span> pomodoros hoje</p>
+            <div class="pomo-settings">
+                <label>Foco: <input type="number" id="pomo-focus-min" value="25" min="1" max="60"> min</label>
+                <label>Pausa: <input type="number" id="pomo-break-min" value="5" min="1" max="30"> min</label>
+                <label>Longa: <input type="number" id="pomo-long-min" value="15" min="1" max="60"> min</label>
+            </div>
+        </section>
+
+        <!-- DUMP DE PENSAMENTOS -->
+        <section id="dump" class="panel">
+            <textarea id="dump-input" placeholder="Joga aqui o que tiver na cabeça..." rows="4"></textarea>
+            <button id="dump-save" class="btn-accent">Salvar Pensamento</button>
+            <ul id="dump-list" class="item-list"></ul>
+        </section>
+
+        <!-- REVISÃO ESPAÇADA -->
+        <section id="review" class="panel">
+            <div class="input-row">
+                <input type="text" id="review-input" placeholder="O que você estudou? (ex: Biologia - Mitose)">
+                <button id="review-add" class="btn-accent">+</button>
+            </div>
+
+            <div class="review-summary">
+                <div class="review-stat">
+                    <span class="review-stat-number" id="review-due-count">0</span>
+                    <span class="review-stat-label">Para revisar hoje</span>
+                </div>
+                <div class="review-stat">
+                    <span class="review-stat-number" id="review-total-count">0</span>
+                    <span class="review-stat-label">Total de cards</span>
+                </div>
+            </div>
+
+            <h3 class="section-title" id="review-due-title">Para Revisar Hoje</h3>
+            <ul id="review-due-list" class="item-list"></ul>
+
+            <h3 class="section-title review-upcoming-title">Próximas Revisões</h3>
+            <ul id="review-upcoming-list" class="item-list"></ul>
+
+            <div class="review-intervals-info">
+                <p>Intervalos: 1 dia → 3 dias → 7 dias → 14 dias → 30 dias → Dominado!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
